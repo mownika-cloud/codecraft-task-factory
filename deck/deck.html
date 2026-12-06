@@ -1,134 +1,214 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>CodeCraft - Coding Task Factory</title>
+<html lang="en"><head><meta charset="utf-8"><title>CodeCraft - Idea Submission</title>
 <style>
 @page { size: 1280px 720px; margin: 0; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: "Segoe UI", Arial, sans-serif; color: #1a2233; }
-.slide { width: 1280px; height: 720px; padding: 56px 72px; page-break-after: always; position: relative; overflow: hidden; background: #fff; }
+.slide { width: 1280px; height: 720px; padding: 48px 72px 72px; page-break-after: always; position: relative; overflow: hidden; background: #fff; display: flex; flex-direction: column; justify-content: center; }
 .slide:last-child { page-break-after: auto; }
-.tag { font-size: 14px; letter-spacing: 2px; text-transform: uppercase; color: #5b6bff; font-weight: 600; margin-bottom: 14px; }
-h1 { font-size: 64px; line-height: 1.05; font-weight: 700; }
-h2 { font-size: 40px; line-height: 1.15; font-weight: 700; margin-bottom: 26px; }
-p, li { font-size: 22px; line-height: 1.5; color: #33405a; }
-ul { padding-left: 26px; } li { margin-bottom: 10px; }
+.tag { font-size: 15px; letter-spacing: 2px; text-transform: uppercase; color: #5b6bff; font-weight: 600; margin-bottom: 12px; }
+h1 { font-size: 84px; line-height: 1.05; font-weight: 700; }
+h2 { font-size: 44px; line-height: 1.15; font-weight: 700; margin-bottom: 30px; }
+p, li { font-size: 24px; line-height: 1.5; color: #33405a; }
+ul { padding-left: 28px; } li { margin-bottom: 14px; }
 .dark { background: #101a33; color: #fff; } .dark p, .dark li { color: #c9d3ee; } .dark .tag { color: #8fa0ff; }
-.foot { position: absolute; bottom: 24px; left: 72px; right: 72px; font-size: 13px; color: #8a94ab; display: flex; justify-content: space-between; }
+.foot { position: absolute; bottom: 22px; left: 72px; right: 72px; font-size: 13px; color: #8a94ab; display: flex; justify-content: space-between; }
 .dark .foot { color: #7f8bb0; }
-table { border-collapse: collapse; width: 100%; font-size: 20px; }
-th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid #dfe4f0; }
+table { border-collapse: collapse; width: 100%; font-size: 22px; }
+th, td { text-align: left; padding: 13px 16px; border-bottom: 1px solid #dfe4f0; }
 th { color: #5b6bff; font-size: 15px; text-transform: uppercase; letter-spacing: 1px; }
 .ok { color: #14803c; font-weight: 600; }
-.flow { display: flex; gap: 14px; margin-top: 30px; }
-.step { flex: 1; border: 2px solid #dfe4f0; border-radius: 12px; padding: 18px 16px; }
-.step b { display: block; font-size: 22px; margin-bottom: 8px; color: #101a33; }
-.step span { font-size: 16.5px; line-height: 1.4; color: #4a5775; }
-.step.hl { border-color: #5b6bff; background: #f3f4ff; }
-.big { font-size: 96px; font-weight: 700; color: #5b6bff; line-height: 1; }
-.stats { display: flex; gap: 40px; margin-top: 30px; }
-.stat { flex: 1; } .stat p { font-size: 20px; margin-top: 8px; }
+.row { display: flex; gap: 14px; align-items: stretch; }
+.box { flex: 1; border: 2px solid #dfe4f0; border-radius: 14px; padding: 20px 18px; background: #fff; }
+.box b { display: block; font-size: 23px; margin-bottom: 8px; color: #101a33; }
+.box span { font-size: 18px; line-height: 1.4; color: #4a5775; }
+.box.hl { border-color: #5b6bff; background: #f3f4ff; }
+.arrow { align-self: center; font-size: 32px; color: #5b6bff; }
+.tiles { display: flex; gap: 18px; margin-top: 34px; }
+.tile { flex: 1; background: #f3f4ff; border-radius: 16px; padding: 22px 22px; }
+.tile .n { font-size: 56px; font-weight: 700; color: #5b6bff; line-height: 1; }
+.tile .l { font-size: 18px; color: #4a5775; margin-top: 8px; line-height: 1.35; }
 code { font-family: Consolas, monospace; background: #eef0fb; padding: 2px 7px; border-radius: 5px; font-size: 0.88em; }
 .dark code { background: #1d2a52; color: #dfe6ff; }
+pre { font-family: Consolas, monospace; font-size: 19px; line-height: 1.55; background: #101a33; color: #cfe0ff; padding: 26px 30px; border-radius: 14px; }
+.layer { border: 2px dashed #b9c1e6; border-radius: 16px; padding: 16px; margin-bottom: 16px; }
+.layer .lbl { font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; color: #5b6bff; font-weight: 600; margin-bottom: 10px; }
+.field { font-size: 32px; margin-top: 26px; color: #fff; } .field span { color: #8fa0ff; }
+.bars { margin-top: 6px; }
+.bar { display: flex; align-items: center; margin-bottom: 14px; font-size: 20px; }
+.bar .nm { width: 250px; color: #33405a; }
+.bar .tr { flex: 1; height: 28px; background: #eef0fb; border-radius: 8px; overflow: hidden; }
+.bar .fl { height: 100%; background: #5b6bff; border-radius: 8px; }
+.bar .fl.full { background: #14803c; }
+.bar .v { width: 130px; text-align: right; font-weight: 600; color: #101a33; }
+.two { display: flex; gap: 40px; align-items: center; }
+.two > div { flex: 1; }
 </style></head><body>
 
 <section class="slide dark">
-  <div class="tag">Innodata AI Hackathon - Track 1</div>
-  <h1 style="margin-top:150px">CodeCraft</h1>
-  <p style="font-size:32px;margin-top:20px;color:#fff">An automated Coding Task Factory for Harbor 0.25</p>
-  <p style="margin-top:34px">Turns a real open-source repository into validated, containerized feature-development tasks.</p>
+  <div class="tag">Innodata AI Hackathon - Idea Submission</div>
+  <h1>CodeCraft</h1>
+  <div class="field" style="margin-top:44px"><span>Team name:</span> CodeCraft</div>
+  <div class="field"><span>Problem statement:</span> Coding Task Factory</div>
+  <div class="field"><span>Team leader name:</span> Akbar Basha</div>
+  <div class="field"><span>Team members:</span> Anishkumar Bojan, Mownika Subramaniam</div>
   <div class="foot"><span>Base repo: pallets/click 8.5.1</span><span>github.com/mownika-cloud/codecraft-task-factory</span></div>
 </section>
 
 <section class="slide">
-  <div class="tag">The problem</div>
-  <h2>Good AI coding evaluations are slow to write by hand</h2>
+  <div class="tag">Brief about the idea</div>
+  <h2>An automated factory that builds and proves coding tasks</h2>
   <ul>
-    <li>Each task needs clear requirements, a working reference solution and tests that are neither trivial nor wrong.</li>
-    <li>Hand-made tasks do not scale, and nobody can prove they are correct or repeatable.</li>
-    <li><b>Our answer:</b> a pipeline that builds tasks from a pinned commit and <b>proves</b> each one is valid by actually running it.</li>
+    <li>CodeCraft takes a pinned commit of a real open-source repository (pallets/click 8.5.1) and produces <b>containerized feature-development tasks</b> in the Harbor 0.25 format.</li>
+    <li>Every task has requirements, a reference solution and tests. The pipeline <b>runs them in Docker</b> to prove the task is valid before it is emitted.</li>
   </ul>
+  <div class="tiles">
+    <div class="tile"><div class="n">5</div><div class="l">distinct feature tasks</div></div>
+    <div class="tile"><div class="n">10/10</div><div class="l">Harbor checks passed</div></div>
+    <div class="tile"><div class="n">2,410</div><div class="l">existing tests guard against regressions</div></div>
+    <div class="tile"><div class="n">24/31</div><div class="l">mutants caught by the tests</div></div>
+  </div>
   <div class="foot"><span>CodeCraft</span><span>2</span></div>
 </section>
 
 <section class="slide">
-  <div class="tag">How it works</div>
-  <h2>Six automatic stages, no manual edits to outputs</h2>
-  <div class="flow">
-    <div class="step"><b>1 Check</b><span>Full 40-char base commit exists; every reference patch applies cleanly.</span></div>
-    <div class="step"><b>2 Environment</b><span>Docker image fetches exactly that commit and installs click.</span></div>
-    <div class="step hl"><b>3 Derive</b><span>Runs click's real test suite in Docker to compute fail_to_pass and pass_to_pass. Bad tasks are rejected.</span></div>
-    <div class="step"><b>4 Package</b><span>Writes the Harbor task folder with task.toml and base_commit.</span></div>
-    <div class="step hl"><b>5 Harbor</b><span>Runs the nop (expect 0.0) and oracle (expect 1.0) checks.</span></div>
-    <div class="step"><b>6 Mutate</b><span>Breaks the reference solution on purpose; tests must notice.</span></div>
+  <div class="tag">Opportunity</div>
+  <h2>How is it different, and what is the USP?</h2>
+  <div class="row">
+    <div class="box"><b>How is it different?</b><span>Hand-made benchmark tasks are never proven correct. Here no task is accepted unless Docker runs show the tests fail on the base commit and pass with the reference solution.</span></div>
+    <div class="box"><b>How does it solve the problem?</b><span>Test lists (fail_to_pass, pass_to_pass) are derived from real runs, not typed. Harbor's nop and oracle checks then confirm rewards of 0.0 and 1.0.</span></div>
+    <div class="box hl"><b>USP</b><span>Proof, not trust: validation evidence, regression safety against 2,410 existing tests, and mutation testing that exposes weak tests honestly.</span></div>
   </div>
-  <p style="margin-top:34px">One command: <code>python factory/factory.py all</code></p>
+  <div class="tiles">
+    <div class="tile"><div class="n">98</div><div class="l">feature tests, every one fails on the base commit</div></div>
+    <div class="tile"><div class="n">0</div><div class="l">existing tests broken by any reference solution</div></div>
+    <div class="tile"><div class="n">6</div><div class="l">automatic pipeline stages</div></div>
+  </div>
   <div class="foot"><span>CodeCraft</span><span>3</span></div>
 </section>
 
 <section class="slide">
-  <div class="tag">Five distinct tasks</div>
-  <h2>New features, different behaviour and different parts of click</h2>
-  <table>
-    <tr><th>Task</th><th>New behaviour</th><th>Area</th></tr>
-    <tr><td><code>click-bytesize-type</code></td><td>10MB or 1.5GiB to integer bytes; decimal and binary units; whole-byte rule</td><td>param types</td></tr>
-    <tr><td><code>click-duration-type</code></td><td>1h30m or 250ms to seconds; compound units; no repeated unit</td><td>param types</td></tr>
-    <tr><td><code>click-hexcolor-type</code></td><td>#f80 or #ff8800 to an (r, g, b) tuple</td><td>param types</td></tr>
-    <tr><td><code>click-echo-json</code></td><td>Sorted, indented JSON through click's stream handling</td><td>output</td></tr>
-    <tr><td><code>click-group-aliases</code></td><td>Command aliases with canonical-name resolution and conflict rules</td><td>command resolution</td></tr>
-  </table>
+  <div class="tag">Features offered</div>
+  <h2>What the solution does</h2>
+  <div class="two">
+    <div>
+      <ul>
+        <li>Checks the base is a full 40-character commit and every reference patch applies cleanly.</li>
+        <li>Builds the Docker environment for the exact commit and runs click's own suite.</li>
+        <li>Derives fail_to_pass and pass_to_pass lists from real runs and rejects bad tasks.</li>
+        <li>Packages Harbor tasks: <code>instruction.md</code>, <code>solution/</code>, <code>tests/</code>, <code>environment/</code>, <code>task.toml</code>.</li>
+        <li>Runs Harbor nop and oracle checks, then mutation-tests each solution.</li>
+      </ul>
+    </div>
+    <div style="max-width:380px">
+      <div class="tile" style="margin-bottom:16px"><div class="n">5</div><div class="l">tasks across 3 parameter types, an output utility and command resolution</div></div>
+      <div class="tile"><div class="n">98</div><div class="l">feature tests (27, 33, 21, 9 and 8 per task)</div></div>
+    </div>
+  </div>
   <div class="foot"><span>CodeCraft</span><span>4</span></div>
 </section>
 
 <section class="slide">
-  <div class="tag">Validation evidence</div>
-  <h2>Harbor 0.25 validation matrix: 10 of 10 pass</h2>
-  <table>
-    <tr><th>Task</th><th>nop (expect 0.0)</th><th>oracle (expect 1.0)</th><th>Feature tests</th><th>Regression tests</th></tr>
-    <tr><td>click-bytesize-type</td><td class="ok">0.0</td><td class="ok">1.0</td><td>27</td><td>2410</td></tr>
-    <tr><td>click-duration-type</td><td class="ok">0.0</td><td class="ok">1.0</td><td>33</td><td>2410</td></tr>
-    <tr><td>click-echo-json</td><td class="ok">0.0</td><td class="ok">1.0</td><td>9</td><td>2410</td></tr>
-    <tr><td>click-group-aliases</td><td class="ok">0.0</td><td class="ok">1.0</td><td>8</td><td>2410</td></tr>
-    <tr><td>click-hexcolor-type</td><td class="ok">0.0</td><td class="ok">1.0</td><td>21</td><td>2410</td></tr>
-  </table>
-  <p style="margin-top:22px">98 feature tests, checked against click's 2,410 existing tests every time. Reward is 0.0 if any regression fails.</p>
+  <div class="tag">Process flow diagram</div>
+  <h2>From a pinned commit to a validated task</h2>
+  <div class="row">
+    <div class="box"><b>Feature spec</b><span>Requirements, reference patch, tests</span></div><div class="arrow">&#8594;</div>
+    <div class="box"><b>1 Check</b><span>40-char commit, patch applies</span></div><div class="arrow">&#8594;</div>
+    <div class="box"><b>2 Environment</b><span>Docker image at that commit</span></div><div class="arrow">&#8594;</div>
+    <div class="box hl"><b>3 Derive</b><span>Real runs give test lists</span></div>
+  </div>
+  <div class="row" style="margin-top:30px">
+    <div class="box"><b>4 Package</b><span>Harbor task folder</span></div><div class="arrow">&#8594;</div>
+    <div class="box hl"><b>5 Harbor</b><span>nop = 0.0, oracle = 1.0</span></div><div class="arrow">&#8594;</div>
+    <div class="box"><b>6 Mutate</b><span>Do tests catch broken code?</span></div><div class="arrow">&#8594;</div>
+    <div class="box"><b>Validated task + evidence</b><span>Logs, reports, JSON results</span></div>
+  </div>
+  <p style="margin-top:36px">Tasks that fail any check are rejected and never emitted.</p>
   <div class="foot"><span>CodeCraft</span><span>5</span></div>
 </section>
 
 <section class="slide">
-  <div class="tag">Do the tests really catch bugs?</div>
-  <h2>Mutation testing of every reference solution</h2>
-  <div class="stats">
-    <div class="stat"><div class="big">24/31</div><p>mutants caught by the feature tests</p></div>
-    <div class="stat"><div class="big">7</div><p>survived, listed openly in the report as test gaps</p></div>
-  </div>
-  <ul style="margin-top:40px">
-    <li>Each mutant changes one operator or constant on one line the solution adds.</li>
-    <li>Per task: bytesize 8/11, duration 6/8, echo-json 2/3, aliases 3/4, hexcolor 5/5.</li>
-    <li>We report survivors instead of hiding them; they show where tests can be tightened.</li>
-  </ul>
+  <div class="tag">Wireframe (command-line interface)</div>
+  <h2>One command runs everything</h2>
+<pre>$ python factory/factory.py all
+[factory] check ok: click-bytesize-type patch applies cleanly at cf19179e8e
+[factory] baseline: 2410 existing tests pass
+[factory] derive ok: click-bytesize-type: 27 fail_to_pass, 2410 pass_to_pass
+[factory] packaged: tasks/click-bytesize-type
+[factory] harbor run nop:    reward 0.0 (expected 0.0) OK
+[factory] harbor run oracle: reward 1.0 (expected 1.0) OK
+[factory] mutation: click-bytesize-type: 8/11 mutants killed
+$ python factory/report.py        # writes evidence/REPORT.md</pre>
+  <p style="margin-top:22px;font-size:20px">Representative of the real run; the full results are in the repository.</p>
   <div class="foot"><span>CodeCraft</span><span>6</span></div>
 </section>
 
 <section class="slide">
-  <div class="tag">Honest scope</div>
-  <h2>What this is, and what it is not</h2>
-  <ul>
-    <li>Feature ideas, reference solutions and tests were authored with <b>Claude Sonnet 5.5</b> and committed as inputs. The pipeline itself makes <b>no model calls</b>.</li>
-    <li>A model-driven "propose a feature" stage is the natural next step; it was not built.</li>
-    <li>One repository (click) and one commit were used. No AI coding agents were run against the tasks, so difficulty labels are a size heuristic, not measured pass rates.</li>
-    <li>Click is BSD-3-Clause. Generated features do not exist upstream at the base commit.</li>
-  </ul>
+  <div class="tag">Architecture diagram</div>
+  <h2 style="margin-bottom:22px">Pipeline, containers and evidence</h2>
+  <div class="layer"><div class="lbl">Inputs</div><div class="row">
+    <div class="box"><b>pallets/click @ 8.5.1</b><span>Pinned 40-char commit</span></div>
+    <div class="box"><b>Feature specs</b><span>instruction, patch, tests</span></div></div></div>
+  <div class="layer"><div class="lbl">CodeCraft pipeline (Python)</div><div class="row">
+    <div class="box"><b>check</b></div><div class="box"><b>env</b></div><div class="box hl"><b>derive</b></div><div class="box"><b>package</b></div><div class="box hl"><b>harbor</b></div><div class="box"><b>mutate</b></div></div></div>
+  <div class="layer" style="margin-bottom:0"><div class="lbl">Docker containers (Harbor 0.25 + pytest)</div><div class="row">
+    <div class="box"><b>Task environments</b><span>click at base commit</span></div>
+    <div class="box"><b>Verifier</b><span>reward 0.0 to 1.0</span></div>
+    <div class="box"><b>Evidence</b><span>logs, JSON, REPORT.md</span></div></div></div>
   <div class="foot"><span>CodeCraft</span><span>7</span></div>
 </section>
 
-<section class="slide dark">
-  <div class="tag">Run it</div>
-  <h2 style="color:#fff">Reproduce everything</h2>
-  <ul>
-    <li>Needs Docker, Git, Python and <code>pip install "harbor==0.25.*"</code>.</li>
-    <li><code>python factory/factory.py all</code> then <code>python factory/report.py</code></li>
-    <li>Validate any task directly: <code>harbor run -p tasks/click-echo-json -a oracle -k 1 -o out --no-delete -y</code></li>
+<section class="slide">
+  <div class="tag">Technologies used</div>
+  <h2>Small, open and reproducible stack</h2>
+  <div class="row">
+    <div class="box"><b>Python</b><span>Pipeline code, report generator</span></div>
+    <div class="box"><b>Docker + Git</b><span>Isolated environments at the pinned commit</span></div>
+    <div class="box hl"><b>Harbor 0.25.0</b><span>Task format, nop and oracle checks</span></div>
+    <div class="box"><b>pytest</b><span>Feature and regression tests</span></div>
+  </div>
+  <ul style="margin-top:34px">
+    <li><b>pallets/click 8.5.1</b> (BSD-3-Clause) is the target repository.</li>
+    <li><b>Claude Sonnet 5.5</b> (via Claude Code) authored the feature specs, reference solutions, tests and pipeline code. The pipeline makes no model calls.</li>
   </ul>
-  <p style="margin-top:36px;font-size:26px;color:#fff">github.com/mownika-cloud/codecraft-task-factory</p>
-  <div class="foot"><span>CodeCraft - Innodata AI Hackathon</span><span>8</span></div>
+  <div class="foot"><span>CodeCraft</span><span>8</span></div>
+</section>
+
+<section class="slide">
+  <div class="tag">Estimated implementation cost (optional)</div>
+  <h2>Low cost to run</h2>
+  <ul>
+    <li>No paid model API is called at run time; the stack is open-source.</li>
+    <li>Everything runs on a laptop with Docker. Adding a model-driven feature-proposal stage would be the only meaningful added cost.</li>
+  </ul>
+  <div class="tiles">
+    <div class="tile"><div class="n">$0</div><div class="l">model API spend at run time</div></div>
+    <div class="tile"><div class="n">~30 s</div><div class="l">per Harbor check on one task (measured)</div></div>
+    <div class="tile"><div class="n">156 KB</div><div class="l">size of this deck; repo is small text files</div></div>
+  </div>
+  <div class="foot"><span>CodeCraft</span><span>9</span></div>
+</section>
+
+<section class="slide">
+  <div class="tag">Results and hackathon deliverables</div>
+  <h2 style="margin-bottom:20px">Mutation testing: do the tests catch bugs?</h2>
+  <div class="bars">
+    <div class="bar"><div class="nm">click-hexcolor-type</div><div class="tr"><div class="fl full" style="width:100%"></div></div><div class="v">5 / 5 (100%)</div></div>
+    <div class="bar"><div class="nm">click-duration-type</div><div class="tr"><div class="fl" style="width:75%"></div></div><div class="v">6 / 8 (75%)</div></div>
+    <div class="bar"><div class="nm">click-group-aliases</div><div class="tr"><div class="fl" style="width:75%"></div></div><div class="v">3 / 4 (75%)</div></div>
+    <div class="bar"><div class="nm">click-bytesize-type</div><div class="tr"><div class="fl" style="width:73%"></div></div><div class="v">8 / 11 (73%)</div></div>
+    <div class="bar"><div class="nm">click-echo-json</div><div class="tr"><div class="fl" style="width:67%"></div></div><div class="v">2 / 3 (67%)</div></div>
+  </div>
+  <p style="margin-top:20px;font-size:21px"><b>Overall 24 of 31 (77%).</b> All 5 tasks scored 0.0 on nop and 1.0 on oracle. Survivors are listed openly as test gaps.</p>
+  <p style="margin-top:10px;font-size:19px"><b>Delivered:</b> runnable source, five task packages, validation logs, technical document, demo video. <b>Honest scope:</b> feature specs were authored with Claude and fed to the pipeline; it validates and packages them but does not invent features yet.</p>
+  <div class="foot"><span>CodeCraft</span><span>10</span></div>
+</section>
+
+<section class="slide dark">
+  <div class="tag">Thank you</div>
+  <h1>CodeCraft</h1>
+  <p style="font-size:30px;margin-top:28px;color:#fff">github.com/mownika-cloud/codecraft-task-factory</p>
+  <p style="margin-top:22px">Run it: <code>python factory/factory.py all</code> (needs Docker, Git, Python and Harbor 0.25)</p>
+  <div class="foot"><span>Innodata AI Hackathon</span><span>11</span></div>
 </section>
 </body></html>
