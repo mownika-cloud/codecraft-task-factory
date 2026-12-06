@@ -182,6 +182,9 @@ def log(msg: str) -> None:
 # ---------------------------------------------------------------- stage 1
 def stage_check(base: str, ids) -> None:
     assert re.fullmatch(r"[0-9a-f]{40}", base), "base commit must be a full 40-char sha"
+    if not UPSTREAM.exists():
+        log(f"cloning {REPO_URL} into {UPSTREAM.name}/ ...")
+        run(["git", "clone", "-q", REPO_URL, str(UPSTREAM)])
     run(["git", "cat-file", "-e", f"{base}^{{commit}}"], cwd=UPSTREAM)
     run(["git", "checkout", "-q", "--detach", base], cwd=UPSTREAM)
     for fid in ids:

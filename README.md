@@ -38,9 +38,7 @@ Evidence is in [`evidence/REPORT.md`](evidence/REPORT.md) (generated from the pi
 ## Run it
 
 ```bash
-git clone https://github.com/pallets/click.git upstream-click     # reference clone
-python -m venv .venv && .venv/bin/pip install pytest              # (Windows: .venv\Scripts\...)
-python factory/factory.py all                  # check, build, derive, package, harbor, mutate
+python factory/factory.py all                  # clones click if needed, then check, build, derive, package, harbor, mutate
 python factory/report.py                       # regenerates evidence/REPORT.md
 ```
 
@@ -50,6 +48,8 @@ Single stages: `python factory/factory.py <check|build|harbor|mutate> [--only <t
 harbor run -p tasks/click-echo-json -a nop    -k 1 -o out --no-delete -y   # expect reward 0.0
 harbor run -p tasks/click-echo-json -a oracle -k 1 -o out --no-delete -y   # expect reward 1.0
 ```
+
+See [`TECHNICAL.md`](TECHNICAL.md) for design decisions, assumptions, reused components, models and the variation strategy; [`evidence/MANUAL_FIXES.md`](evidence/MANUAL_FIXES.md) lists every manual fix made during development; per-task verifier logs are in `evidence/logs/`.
 
 ## Task package layout
 
