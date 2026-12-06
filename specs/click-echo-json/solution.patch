@@ -1,0 +1,44 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..825a8b4 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -68,6 +68,7 @@ from .types import Tuple as Tuple
+ from .types import UNPROCESSED as UNPROCESSED
+ from .types import UUID as UUID
+ from .utils import echo as echo
++from .utils import echo_json as echo_json
+ from .utils import format_filename as format_filename
+ from .utils import get_app_dir as get_app_dir
+ from .utils import open_file as open_file
+diff --git a/src/click/utils.py b/src/click/utils.py
+index 617ff5e..cbbe672 100644
+--- a/src/click/utils.py
++++ b/src/click/utils.py
+@@ -427,6 +427,27 @@ def open_file(
+     return f
+ 
+ 
++def echo_json(
++    data: t.Any,
++    file: t.IO[t.Any] | None = None,
++    err: bool = False,
++    indent: int | None = 2,
++    sort_keys: bool = True,
++    color: bool | None = None,
++) -> None:
++    """Serialize ``data`` as JSON and print it like :func:`echo`.
++
++    Values JSON cannot represent natively are converted with ``str``,
++    and non-ASCII characters are written as-is.
++    """
++    import json
++
++    text = json.dumps(
++        data, indent=indent, sort_keys=sort_keys, ensure_ascii=False, default=str
++    )
++    echo(text, file=file, err=err, color=color)
++
++
+ def format_filename(
+     filename: str | bytes | os.PathLike[str] | os.PathLike[bytes],
+     shorten: bool = False,

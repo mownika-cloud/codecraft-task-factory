@@ -1,0 +1,52 @@
+{
+  "click-bytesize-type:nop": {
+    "reward": 0.0,
+    "expected": 0.0,
+    "ok": true
+  },
+  "click-bytesize-type:oracle": {
+    "reward": 1.0,
+    "expected": 1.0,
+    "ok": true
+  },
+  "click-duration-type:nop": {
+    "reward": 0.0,
+    "expected": 0.0,
+    "ok": true
+  },
+  "click-duration-type:oracle": {
+    "reward": 1.0,
+    "expected": 1.0,
+    "ok": true
+  },
+  "click-echo-json:nop": {
+    "reward": 0.0,
+    "expected": 0.0,
+    "ok": true
+  },
+  "click-echo-json:oracle": {
+    "reward": 1.0,
+    "expected": 1.0,
+    "ok": true
+  },
+  "click-group-aliases:nop": {
+    "reward": 0.0,
+    "expected": 0.0,
+    "ok": true
+  },
+  "click-group-aliases:oracle": {
+    "reward": 1.0,
+    "expected": 1.0,
+    "ok": true
+  },
+  "click-hexcolor-type:nop": {
+    "reward": 0.0,
+    "expected": 0.0,
+    "ok": true
+  },
+  "click-hexcolor-type:oracle": {
+    "reward": 1.0,
+    "expected": 1.0,
+    "ok": true
+  }
+}

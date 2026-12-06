@@ -1,0 +1,23 @@
+[
+  "test_feature.py::test_in_option_with_default",
+  "test_feature.py::test_invalid_colors[##fff]",
+  "test_feature.py::test_invalid_colors[#1234567]",
+  "test_feature.py::test_invalid_colors[#12345]",
+  "test_feature.py::test_invalid_colors[#1234]",
+  "test_feature.py::test_invalid_colors[#12]",
+  "test_feature.py::test_invalid_colors[#]",
+  "test_feature.py::test_invalid_colors[#ggg]",
+  "test_feature.py::test_invalid_colors[0xffffff]",
+  "test_feature.py::test_invalid_colors[]",
+  "test_feature.py::test_invalid_colors[red]",
+  "test_feature.py::test_tuple_passthrough_and_name",
+  "test_feature.py::test_valid_colors[  #0A0b0C -expected8]",
+  "test_feature.py::test_valid_colors[#000000-expected0]",
+  "test_feature.py::test_valid_colors[#FFFFFF-expected2]",
+  "test_feature.py::test_valid_colors[#f80-expected6]",
+  "test_feature.py::test_valid_colors[#ff8000-expected3]",
+  "test_feature.py::test_valid_colors[#fff-expected5]",
+  "test_feature.py::test_valid_colors[#ffffff-expected1]",
+  "test_feature.py::test_valid_colors[abc-expected7]",
+  "test_feature.py::test_valid_colors[ff8000-expected4]"
+]

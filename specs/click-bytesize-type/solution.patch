@@ -1,0 +1,99 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..1c644f8 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -67,6 +67,7 @@ from .types import STRING as STRING
+ from .types import Tuple as Tuple
+ from .types import UNPROCESSED as UNPROCESSED
+ from .types import UUID as UUID
++from .types import BYTESIZE as BYTESIZE
+ from .utils import echo as echo
+ from .utils import format_filename as format_filename
+ from .utils import get_app_dir as get_app_dir
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..b1a100a 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -4,6 +4,7 @@ import abc
+ import collections.abc as cabc
+ import enum
+ import os
++import re
+ import stat
+ import sys
+ import typing as t
+@@ -907,6 +908,64 @@ class UUIDParameterType(ParamType[uuid.UUID]):
+         return "UUID"
+ 
+ 
++class ByteSizeParamType(ParamType[int]):
++    """Converts sizes like ``10MB`` or ``1.5GiB`` to an integer byte count."""
++
++    name = "bytesize"
++
++    _units: t.ClassVar[dict[str, int]] = {
++        "b": 1,
++        "kb": 1000,
++        "mb": 1000**2,
++        "gb": 1000**3,
++        "tb": 1000**4,
++        "kib": 1024,
++        "mib": 1024**2,
++        "gib": 1024**3,
++        "tib": 1024**4,
++    }
++
++    def convert(
++        self, value: int | str, param: Parameter | None, ctx: Context | None
++    ) -> int:
++        if isinstance(value, int) and not isinstance(value, bool):
++            if value < 0:
++                self.fail(
++                    _("{value!r} is not a valid byte size.").format(value=value),
++                    param,
++                    ctx,
++                )
++            return value
++
++        match = re.fullmatch(r"(\d+)(?:\.(\d+))?\s*([A-Za-z]*)", str(value).strip())
++        factor = None
++        if match is not None:
++            factor = self._units.get(match.group(3).lower() or "b")
++
++        if match is None or factor is None:
++            self.fail(
++                _("{value!r} is not a valid byte size.").format(value=value),
++                param,
++                ctx,
++            )
++
++        whole, fraction = match.group(1), match.group(2) or ""
++        scaled = int(whole + fraction) * factor
++        divisor = 10 ** len(fraction)
++
++        if scaled % divisor:
++            self.fail(
++                _("{value!r} is not a whole number of bytes.").format(value=value),
++                param,
++                ctx,
++            )
++
++        return scaled // divisor
++
++    def __repr__(self) -> str:
++        return "BYTESIZE"
++
++
+ class FileInfoDict(ParamTypeInfoDict):
+     mode: str
+     encoding: str | None
+@@ -1429,6 +1488,9 @@ BOOL: t.Final[BoolParamType] = BoolParamType()
+ #: A UUID parameter.
+ UUID: t.Final[UUIDParameterType] = UUIDParameterType()
+ 
++#: A byte size parameter, e.g. ``10MB`` or ``1.5GiB``.
++BYTESIZE: t.Final[ByteSizeParamType] = ByteSizeParamType()
++
+ 
+ class OptionHelpExtra(t.TypedDict, total=False):
+     envvars: tuple[str, ...]

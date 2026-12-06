@@ -1,0 +1,161 @@
+{
+  "click-bytesize-type": {
+    "mutants": 11,
+    "killed": 8,
+    "survived": 3,
+    "detail": [
+      {
+        "mutant": "L48: and ->' or '",
+        "status": "killed"
+      },
+      {
+        "mutant": "L49: < ->' <= '",
+        "status": "SURVIVED"
+      },
+      {
+        "mutant": "L51:bnot ->''",
+        "status": "SURVIVED"
+      },
+      {
+        "mutant": "L57:.strip()->''",
+        "status": "killed"
+      },
+      {
+        "mutant": "L59:bnot ->''",
+        "status": "killed"
+      },
+      {
+        "mutant": "L60: or ->' and '",
+        "status": "killed"
+      },
+      {
+        "mutant": "L62: or ->' and '",
+        "status": "killed"
+      },
+      {
+        "mutant": "L64:bnot ->''",
+        "status": "killed"
+      },
+      {
+        "mutant": "L69: or ->' and '",
+        "status": "killed"
+      },
+      {
+        "mutant": "L71:** ->'* '",
+        "status": "killed"
+      },
+      {
+        "mutant": "L75:bnot ->''",
+        "status": "SURVIVED"
+      }
+    ]
+  },
+  "click-duration-type": {
+    "mutants": 8,
+    "killed": 6,
+    "survived": 2,
+    "detail": [
+      {
+        "mutant": "L46: and ->' or '",
+        "status": "killed"
+      },
+      {
+        "mutant": "L47: < ->' <= '",
+        "status": "SURVIVED"
+      },
+      {
+        "mutant": "L49:bnot ->''",
+        "status": "SURVIVED"
+      },
+      {
+        "mutant": "L55:.lower()->''",
+        "status": "killed"
+      },
+      {
+        "mutant": "L63:!=->'=='",
+        "status": "killed"
+      },
+      {
+        "mutant": "L65:bnot ->''",
+        "status": "killed"
+      },
+      {
+        "mutant": "L72:!=->'=='",
+        "status": "killed"
+      },
+      {
+        "mutant": "L78:b1000b->'999'",
+        "status": "killed"
+      }
+    ]
+  },
+  "click-echo-json": {
+    "mutants": 3,
+    "killed": 2,
+    "survived": 1,
+    "detail": [
+      {
+        "mutant": "L23:bFalseb->'True'",
+        "status": "SURVIVED"
+      },
+      {
+        "mutant": "L25:bTrueb->'False'",
+        "status": "killed"
+      },
+      {
+        "mutant": "L36:bFalseb->'True'",
+        "status": "killed"
+      }
+    ]
+  },
+  "click-group-aliases": {
+    "mutants": 4,
+    "killed": 3,
+    "survived": 1,
+    "detail": [
+      {
+        "mutant": "L21: and ->' or '",
+        "status": "killed"
+      },
+      {
+        "mutant": "L35:bnot ->''",
+        "status": "killed"
+      },
+      {
+        "mutant": "L38: or ->' and '",
+        "status": "killed"
+      },
+      {
+        "mutant": "L49: and ->' or '",
+        "status": "SURVIVED"
+      }
+    ]
+  },
+  "click-hexcolor-type": {
+    "mutants": 5,
+    "killed": 5,
+    "survived": 0,
+    "detail": [
+      {
+        "mutant": "L42:.strip()->''",
+        "status": "killed"
+      },
+      {
+        "mutant": "L47:bnot ->''",
+        "status": "killed"
+      },
+      {
+        "mutant": "L49:bnot ->''",
+        "status": "killed"
+      },
+      {
+        "mutant": "L54:==->'!='",
+        "status": "killed"
+      },
+      {
+        "mutant": "L57:return int(->'return float('",
+        "status": "killed"
+      }
+    ]
+  }
+}

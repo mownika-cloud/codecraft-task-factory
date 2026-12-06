@@ -1,0 +1,76 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..60faec3 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -67,6 +67,7 @@ from .types import STRING as STRING
+ from .types import Tuple as Tuple
+ from .types import UNPROCESSED as UNPROCESSED
+ from .types import UUID as UUID
++from .types import HEXCOLOR as HEXCOLOR
+ from .utils import echo as echo
+ from .utils import format_filename as format_filename
+ from .utils import get_app_dir as get_app_dir
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..8c71203 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -4,6 +4,7 @@ import abc
+ import collections.abc as cabc
+ import enum
+ import os
++import re
+ import stat
+ import sys
+ import typing as t
+@@ -907,6 +908,41 @@ class UUIDParameterType(ParamType[uuid.UUID]):
+         return "UUID"
+ 
+ 
++class HexColorParamType(ParamType[tuple[int, int, int]]):
++    """Converts ``#rgb`` / ``#rrggbb`` colors to an ``(r, g, b)`` tuple."""
++
++    name = "hexcolor"
++
++    def convert(
++        self,
++        value: tuple[int, int, int] | str,
++        param: Parameter | None,
++        ctx: Context | None,
++    ) -> tuple[int, int, int]:
++        if isinstance(value, tuple):
++            return value
++
++        text = str(value).strip()
++
++        if text.startswith("#"):
++            text = text[1:]
++
++        if not re.fullmatch(r"[0-9a-fA-F]{3}|[0-9a-fA-F]{6}", text):
++            self.fail(
++                _("{value!r} is not a valid hex color.").format(value=value),
++                param,
++                ctx,
++            )
++
++        if len(text) == 3:
++            text = "".join(char * 2 for char in text)
++
++        return int(text[0:2], 16), int(text[2:4], 16), int(text[4:6], 16)
++
++    def __repr__(self) -> str:
++        return "HEXCOLOR"
++
++
+ class FileInfoDict(ParamTypeInfoDict):
+     mode: str
+     encoding: str | None
+@@ -1429,6 +1465,9 @@ BOOL: t.Final[BoolParamType] = BoolParamType()
+ #: A UUID parameter.
+ UUID: t.Final[UUIDParameterType] = UUIDParameterType()
+ 
++#: A hex color parameter, converted to an ``(r, g, b)`` tuple.
++HEXCOLOR: t.Final[HexColorParamType] = HexColorParamType()
++
+ 
+ class OptionHelpExtra(t.TypedDict, total=False):
+     envvars: tuple[str, ...]

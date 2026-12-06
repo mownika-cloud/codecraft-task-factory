@@ -1,0 +1,11 @@
+[
+  "test_feature.py::test_compact_with_indent_none",
+  "test_feature.py::test_custom_indent",
+  "test_feature.py::test_default_is_sorted_and_indented",
+  "test_feature.py::test_err_stream",
+  "test_feature.py::test_file_argument",
+  "test_feature.py::test_non_ascii_written_as_is",
+  "test_feature.py::test_roundtrip",
+  "test_feature.py::test_sort_keys_false_keeps_order",
+  "test_feature.py::test_unserializable_values_use_str"
+]

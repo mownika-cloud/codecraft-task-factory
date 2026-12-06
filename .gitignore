@@ -1,0 +1,9 @@
+.venv/
+upstream-click/
+authoring/work/
+scratch-init/
+build/
+harbor-out/
+__pycache__/
+*.pyc
+*.log

@@ -1,0 +1,97 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..7927de7 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -67,6 +67,7 @@ from .types import STRING as STRING
+ from .types import Tuple as Tuple
+ from .types import UNPROCESSED as UNPROCESSED
+ from .types import UUID as UUID
++from .types import DURATION as DURATION
+ from .utils import echo as echo
+ from .utils import format_filename as format_filename
+ from .utils import get_app_dir as get_app_dir
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..efd4f0a 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -4,6 +4,7 @@ import abc
+ import collections.abc as cabc
+ import enum
+ import os
++import re
+ import stat
+ import sys
+ import typing as t
+@@ -907,6 +908,62 @@ class UUIDParameterType(ParamType[uuid.UUID]):
+         return "UUID"
+ 
+ 
++class DurationParamType(ParamType[float]):
++    """Converts durations like ``90``, ``45s`` or ``1h30m`` to float seconds."""
++
++    name = "duration"
++
++    # Unit sizes in milliseconds, so sums stay exact before the final division.
++    _units_ms: t.ClassVar[dict[str, float]] = {
++        "ms": 1.0,
++        "s": 1000.0,
++        "m": 60_000.0,
++        "h": 3_600_000.0,
++        "d": 86_400_000.0,
++        "w": 604_800_000.0,
++    }
++
++    def convert(
++        self, value: int | float | str, param: Parameter | None, ctx: Context | None
++    ) -> float:
++        if isinstance(value, (int, float)) and not isinstance(value, bool):
++            if value < 0:
++                self.fail(
++                    _("{value!r} is not a valid duration.").format(value=value),
++                    param,
++                    ctx,
++                )
++            return float(value)
++
++        text = str(value).strip().lower()
++
++        # A bare number is a number of seconds.
++        if re.fullmatch(r"\d+(?:\.\d+)?", text):
++            return float(text)
++
++        parts = re.findall(r"(\d+(?:\.\d+)?)(ms|s|m|h|d|w)", text)
++
++        if not parts or "".join(number + unit for number, unit in parts) != text:
++            self.fail(
++                _("{value!r} is not a valid duration.").format(value=value),
++                param,
++                ctx,
++            )
++
++        units = [unit for _number, unit in parts]
++
++        if len(set(units)) != len(units):
++            self.fail(
++                _("{value!r} repeats a unit.").format(value=value), param, ctx
++            )
++
++        total_ms = sum(float(number) * self._units_ms[unit] for number, unit in parts)
++        return total_ms / 1000.0
++
++    def __repr__(self) -> str:
++        return "DURATION"
++
++
+ class FileInfoDict(ParamTypeInfoDict):
+     mode: str
+     encoding: str | None
+@@ -1429,6 +1486,9 @@ BOOL: t.Final[BoolParamType] = BoolParamType()
+ #: A UUID parameter.
+ UUID: t.Final[UUIDParameterType] = UUIDParameterType()
+ 
++#: A duration parameter, e.g. ``45s`` or ``1h30m``, in seconds.
++DURATION: t.Final[DurationParamType] = DurationParamType()
++
+ 
+ class OptionHelpExtra(t.TypedDict, total=False):
+     envvars: tuple[str, ...]

@@ -1,0 +1,10 @@
+[
+  "test_feature.py::test_add_alias_validation",
+  "test_feature.py::test_alias_invokes_command",
+  "test_feature.py::test_aliases_not_listed",
+  "test_feature.py::test_canonical_name_reported",
+  "test_feature.py::test_get_command_resolves_alias",
+  "test_feature.py::test_multiple_aliases_for_one_command",
+  "test_feature.py::test_real_command_beats_alias_added_later",
+  "test_feature.py::test_unknown_name_still_errors"
+]
