@@ -77,3 +77,12 @@ Reward: 0.0 if any regression test fails, otherwise the share of feature tests t
 ## Models and tools used
 
 Claude Sonnet 5.5 (authoring the five feature specs, reference solutions, tests and the pipeline code, through Claude Code). Harbor 0.25.0, Docker, Git, pytest, Python 3.14 (host) / 3.12 (containers).
+
+## Roadmap (not built yet)
+
+Planned next steps, listed so the gaps above are clear. None of this is implemented or tested in this submission.
+
+1. **Model-driven proposal stage:** an LLM reads a repository at a pinned commit and proposes feature specs; the existing check, derive, package, harbor and mutate stages then validate them unchanged.
+2. **More repositories:** a per-language Dockerfile template and test-id parser so the same pipeline runs on repos beyond click.
+3. **Agent evaluation:** run coding agents against the packaged tasks to replace the size heuristic with measured pass rates.
+4. **Stricter tests:** tighten feature tests to kill the 7 surviving mutants listed in `evidence/REPORT.md`.
